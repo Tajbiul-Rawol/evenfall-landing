@@ -14,7 +14,7 @@ export function Hero() {
         <div className="absolute inset-x-0 bottom-0 h-40 bg-linear-to-b from-transparent to-night-950" />
       </div>
 
-      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-14 pb-20 sm:pt-20 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pt-20 lg:pb-28">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 pt-14 pb-12 sm:pt-20 sm:pb-20 lg:grid-cols-[1.05fr_1fr] lg:gap-6 lg:pt-20 lg:pb-28">
         <div>
           <p className="inline-flex items-center gap-2 rounded-full border border-violet-300/20 bg-violet-300/10 px-3.5 py-1.5 text-xs font-medium tracking-[0.2em] text-violet-200 uppercase">
             <span className="size-1.5 rounded-full bg-violet-300 motion-safe:animate-pulse" />

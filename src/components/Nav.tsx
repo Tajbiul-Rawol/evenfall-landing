@@ -1,4 +1,5 @@
 import { Logo } from "./Logo";
+import { CartButton } from "./shop/CartButton";
 
 export function Nav() {
   return (
@@ -7,7 +8,15 @@ export function Nav() {
         <a href="#main" aria-label="Evenfall, back to top">
           <Logo />
         </a>
-        <p className="hidden text-xs text-zinc-400 sm:block">Free shipping on orders over $120</p>
+        <div className="flex items-center gap-3">
+          <a
+            href="#shop"
+            className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-night-950 transition hover:bg-violet-100"
+          >
+            Shop
+          </a>
+          <CartButton />
+        </div>
       </nav>
     </header>
   );

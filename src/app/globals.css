@@ -69,3 +69,31 @@ html {
 ::selection {
   background: rgb(139 124 255 / 0.4);
 }
+
+/* Cart drawer: slides in from the right, with the backdrop fading in */
+@keyframes drawer-in {
+  from {
+    translate: 100% 0;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.drawer[open] {
+    animation: drawer-in 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  dialog.drawer[open]::backdrop {
+    animation: fade-in 0.35s ease-out;
+  }
+}
+
+/* Stop the page behind the open cart from scrolling */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
