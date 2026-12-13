@@ -97,3 +97,22 @@ html {
 html:has(dialog[open]) {
   overflow: hidden;
 }
+
+/* Sections fade up as they scroll into view. This is CSS only, so it costs no JavaScript.
+   Browsers without scroll-driven animations, and people who prefer reduced motion, see the content as normal. */
+@keyframes reveal {
+  from {
+    opacity: 0;
+    translate: 0 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
