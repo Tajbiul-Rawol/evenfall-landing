@@ -13,6 +13,7 @@ A launch page for **Evenfall Night Recovery**, a fictional evening drink mix. I 
 - **Hero** with SVG product art, a glowing orbit, floating stats and a launch countdown
 - **Offer picker**: subscribe (20% off) or buy once, 1, 2 or 3 jars, with live price, savings and price per serving
 - **Cart drawer** with a free-shipping progress bar, plus a buy bar on phones that appears when no other Add to cart button is on screen
+- **Checkout page** (`/checkout`) with contact and delivery details, standard or express shipping, an order summary with GST, inline form validation and an order confirmation. There is no payment step: nothing is charged and no card details are asked for
 - **Evening ritual** steps, **ingredient cards** and a dose-by-dose **comparison table**
 - **Reviews** with an average, a rating breakdown and topic filters (swipeable on phones)
 - **FAQ**, closing call to action and footer
@@ -29,6 +30,7 @@ Next.js (App Router) · React · TypeScript · Tailwind CSS v4 · Vercel · GitH
 - **Native HTML first.** The cart is a `<dialog>`, which traps focus, closes with Esc and makes the page behind it inert. The FAQ uses `<details>`, so it works without JavaScript.
 - **Scroll animations in CSS.** Sections fade in with `animation-timeline: view()`. They are switched off for people who prefer reduced motion, and browsers without support simply show the content.
 - **Prices in whole cents.** All pricing lives in `src/lib/pricing.ts` and is covered by unit tests, so totals never pick up floating-point rounding errors.
+- **Cart kept per tab.** The cart is saved to `sessionStorage` and read with `useSyncExternalStore`, so it survives the move to checkout and a refresh without a hydration mismatch. Saved data is validated before use, so an edited value can't change a price.
 - **Honest structured data.** The product markup includes the price but not ratings, because the reviews are sample content.
 
 ## How it was built
@@ -41,10 +43,11 @@ I used Claude as a coding assistant to help draft components and page copy. I re
 
 ## Project structure
 
-    src/app/              layout, page, share image, sitemap and robots
-    src/components/       page sections
-    src/components/shop/  offer picker, cart drawer and phone buy bar
-    src/lib/              pricing, cart and review logic (plain TypeScript)
+    src/app/                  layout, page, checkout route, share image, sitemap and robots
+    src/components/           page sections
+    src/components/shop/      offer picker, cart drawer, cart store and phone buy bar
+    src/components/checkout/  checkout form, order summary and confirmation
+    src/lib/                  pricing, cart, checkout and review logic (plain TypeScript)
     tests/                unit tests for src/lib
 
 ## Run it locally

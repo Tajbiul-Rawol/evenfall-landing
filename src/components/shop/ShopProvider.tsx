@@ -1,8 +1,11 @@
 "use client";
 
-import { createContext, use, useMemo, useReducer, useState } from "react";
-import { cartReducer, itemCount, subtotalCents, type CartLine } from "@/lib/cart";
+import { createContext, use, useMemo, useState, useSyncExternalStore } from "react";
+import { itemCount, subtotalCents, type CartLine } from "@/lib/cart";
 import type { Selection } from "@/lib/pricing";
+import { cartStore } from "./cartStore";
+
+const { dispatch } = cartStore;
 
 type Shop = {
   /** The option currently picked in the offer section (shared with the phone buy bar). */
@@ -14,6 +17,7 @@ type Shop = {
   add: (selection: Selection) => void;
   setQuantity: (key: string, quantity: number) => void;
   remove: (key: string) => void;
+  clear: () => void;
   isOpen: boolean;
   open: () => void;
   close: () => void;
@@ -29,7 +33,7 @@ export function useShop(): Shop {
 
 export function ShopProvider({ children }: { children: React.ReactNode }) {
   const [selection, setSelection] = useState<Selection>({ purchase: "subscribe", pack: 2, every: 30 });
-  const [lines, dispatch] = useReducer(cartReducer, []);
+  const lines = useSyncExternalStore(cartStore.subscribe, cartStore.getSnapshot, cartStore.getServerSnapshot);
   const [isOpen, setIsOpen] = useState(false);
 
   const shop = useMemo<Shop>(
@@ -45,6 +49,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
       },
       setQuantity: (key, quantity) => dispatch({ type: "setQuantity", key, quantity }),
       remove: (key) => dispatch({ type: "remove", key }),
+      clear: () => dispatch({ type: "clear" }),
       isOpen,
       open: () => setIsOpen(true),
       close: () => setIsOpen(false),

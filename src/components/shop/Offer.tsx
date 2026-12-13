@@ -34,10 +34,10 @@ const stats = [
 const perks = ["Free shipping over $120", "Skip or cancel anytime", "30-night promise"];
 
 // Each option is a real radio input (hidden), so keyboards and screen readers work as normal.
-const optionCard =
+export const optionCard =
   "group relative flex cursor-pointer rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition hover:border-white/25 has-checked:border-violet-300/70 has-checked:bg-violet-300/[0.08] has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-300";
 
-function RadioDot() {
+export function RadioDot() {
   return (
     <span className="mt-0.5 mr-3 grid size-5 shrink-0 place-items-center rounded-full border border-white/25 transition group-has-checked:border-violet-300">
       <span className="size-2.5 rounded-full bg-violet-300 opacity-0 transition group-has-checked:opacity-100" />
