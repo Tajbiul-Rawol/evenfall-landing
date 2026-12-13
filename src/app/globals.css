@@ -98,12 +98,12 @@ html:has(dialog[open]) {
   overflow: hidden;
 }
 
-/* Sections fade up as they scroll into view. This is CSS only, so it costs no JavaScript.
-   Browsers without scroll-driven animations, and people who prefer reduced motion, see the content as normal. */
+/* Sections glide up as they scroll into view. This is CSS only, so it costs no JavaScript.
+   Browsers without scroll-driven animations, and people who prefer reduced motion, see the content as normal.
+   Only position is animated, not opacity: half-faded text fails colour-contrast checks. */
 @keyframes reveal {
   from {
-    opacity: 0;
-    translate: 0 2rem;
+    translate: 0 3rem;
   }
 }
 

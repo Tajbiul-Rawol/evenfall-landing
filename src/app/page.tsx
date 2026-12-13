@@ -5,6 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Formula } from "@/components/Formula";
 import { Hero } from "@/components/Hero";
 import { Nav } from "@/components/Nav";
+import { ProductJsonLd } from "@/components/ProductJsonLd";
 import { Reviews } from "@/components/Reviews";
 import { Ritual } from "@/components/Ritual";
 import { CartDrawer } from "@/components/shop/CartDrawer";
@@ -15,6 +16,7 @@ import { ShopProvider } from "@/components/shop/ShopProvider";
 export default function Home() {
   return (
     <ShopProvider>
+      <ProductJsonLd />
       <AnnouncementBar />
       <Nav />
       <main id="main">
