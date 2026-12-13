@@ -79,7 +79,7 @@ function Field({ name, label, error, optional, className = "", children }: Field
     <div className={className}>
       <label htmlFor={id} className="mb-2 block text-sm text-zinc-300">
         {label}
-        {optional && <span className="text-zinc-500"> (optional)</span>}
+        {optional && <span className="text-zinc-400"> (optional)</span>}
       </label>
       {children({
         id,
