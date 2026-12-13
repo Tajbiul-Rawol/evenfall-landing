@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { CloseIcon, MinusIcon, PlusIcon } from "@/components/icons";
 import { Crescent } from "@/components/Logo";
 import { MAX_QUANTITY } from "@/lib/cart";
@@ -19,7 +20,6 @@ import { useShop } from "./ShopProvider";
 export function CartDrawer() {
   const { lines, isOpen, close, setQuantity, remove, subtotalCents } = useShop();
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const [triedCheckout, setTriedCheckout] = useState(false);
 
   // Keep the dialog in step with the cart's open state.
   useEffect(() => {
@@ -37,10 +37,7 @@ export function CartDrawer() {
     <dialog
       ref={dialogRef}
       aria-labelledby="cart-title"
-      onClose={() => {
-        setTriedCheckout(false);
-        close();
-      }}
+      onClose={close}
       // A click on the dimmed backdrop lands on the dialog itself, so close the cart.
       onClick={(event) => {
         if (event.target === event.currentTarget) close();
@@ -181,16 +178,13 @@ export function CartDrawer() {
                 <dd className="text-white">{gap > 0 ? "Calculated at checkout" : "Free"}</dd>
               </div>
             </dl>
-            <button
-              type="button"
-              onClick={() => setTriedCheckout(true)}
-              className="mt-5 w-full rounded-full bg-white py-4 font-semibold text-night-950 transition hover:bg-violet-100"
+            <Link
+              href="/checkout"
+              onClick={close}
+              className="mt-5 block w-full rounded-full bg-white py-4 text-center font-semibold text-night-950 transition hover:bg-violet-100"
             >
               Checkout
-            </button>
-            <p className="mt-3 min-h-5 text-center text-sm text-zinc-400" aria-live="polite">
-              {triedCheckout ? "Checkout is switched off in this demo." : ""}
-            </p>
+            </Link>
           </div>
         )}
       </div>

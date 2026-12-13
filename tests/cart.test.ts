@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { cartReducer, itemCount, subtotalCents, type CartLine } from "../src/lib/cart.ts";
+import { cartReducer, itemCount, parseCart, subtotalCents, type CartLine } from "../src/lib/cart.ts";
 import type { Selection } from "../src/lib/pricing.ts";
 
 const twoJarSubscription: Selection = { purchase: "subscribe", pack: 2, every: 30 };
@@ -41,4 +41,33 @@ test("quantity is capped at 10", () => {
 test("subtotal adds up every line", () => {
   const cart = addAll([twoJarSubscription, oneJarOnce, oneJarOnce]);
   assert.equal(subtotalCents(cart), 8968 + 5900 * 2);
+});
+
+test("clear empties the cart", () => {
+  assert.deepEqual(cartReducer(addAll([oneJarOnce, twoJarSubscription]), { type: "clear" }), []);
+});
+
+test("a saved cart reads back the same", () => {
+  const cart = addAll([twoJarSubscription, oneJarOnce, oneJarOnce]);
+  assert.deepEqual(parseCart(JSON.stringify(cart)), cart);
+});
+
+test("a missing or broken saved cart reads as empty", () => {
+  assert.deepEqual(parseCart(null), []);
+  assert.deepEqual(parseCart("not json"), []);
+  assert.deepEqual(parseCart('{"pack":1}'), []);
+});
+
+test("invalid saved lines are dropped and quantities are capped", () => {
+  const saved = [
+    { purchase: "once", pack: 1, every: 30, quantity: 50 },
+    { purchase: "once", pack: 4, every: 30, quantity: 1 },
+    { purchase: "subscribe", pack: 2, every: 45, quantity: 1 },
+    { purchase: "once", pack: 2, every: 30, quantity: 0 },
+    { purchase: "once", pack: 3, every: 30, quantity: 1.5 },
+    null,
+  ];
+  assert.deepEqual(parseCart(JSON.stringify(saved)), [
+    { purchase: "once", pack: 1, every: 30, key: "1-once", quantity: 10 },
+  ]);
 });
